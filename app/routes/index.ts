@@ -1,0 +1,36 @@
+import { Router } from "express";
+import { seedRoute } from "./seed.routes";
+import { shippingAgentRoutes } from "./shipping-agent.routes";
+import { contactTypeRoutes } from "./contact-type.routes";
+import { shippingAgentContactRoutes } from "./shipping-agent-contact.routes";
+import { packageTypeRoutes } from "./package-type.routes";
+import { shipmentTypeRoutes } from "./shipment-type.routes";
+import { shippingAgentWarehouseRoutes } from "./shipping-agent-warehouse.routes";
+import { shippingAgentWarehousePackageTypeRoutes } from "./shipping-agent-warehouse-package-type.routes";
+
+const router = Router();
+const publicRoute = Router();
+const protectedRoute = Router();
+
+// ------------------- Public Route -------------------
+publicRoute.use("/seed", seedRoute);
+publicRoute.use("/contact-types", contactTypeRoutes);
+publicRoute.use("/package-types", packageTypeRoutes);
+publicRoute.use("/shipment-types", shipmentTypeRoutes);
+publicRoute.use("/shipping-agents/warehouses", shippingAgentWarehouseRoutes);
+publicRoute.use(
+  "/shipping-agents/warehouses",
+  shippingAgentWarehousePackageTypeRoutes,
+);
+publicRoute.use("/shipping-agents", shippingAgentRoutes);
+publicRoute.use("/shipping-agents", shippingAgentContactRoutes);
+// ----------------------------------------------------
+
+// ----------------- Protected Route -----------------
+
+// ---------------------------------------------------
+
+router.use("/", publicRoute);
+// router.use("/", [verifyToken], protectedRoute);
+
+export default router;

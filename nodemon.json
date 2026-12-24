@@ -1,0 +1,6 @@
+{
+  "watch": ["app"],
+  "ext": "ts",
+  "ignore": ["build"],
+  "exec": "pnpm exec tsx ./app/index.ts"
+}
