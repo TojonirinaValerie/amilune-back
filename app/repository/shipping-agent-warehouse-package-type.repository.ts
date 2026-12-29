@@ -2,7 +2,7 @@ import { PaginationOptions } from "@/interfaces/pagination";
 import { ShippingAgentWarehousePackageTypeCreationAttributes } from "@/interfaces/shipping-agent-warehouse-package-type.interface";
 import PackageType from "@/models/package-type.model";
 import ShippingAgentWarehousePackageType from "@/models/shipping-agent-warehouse-package-type.model";
-import { FindAndCountOptions } from "sequelize";
+import { FindAndCountOptions, Transaction } from "sequelize";
 
 class ShippingAgentWarehousePackageTypeRepository {
   async findAllByWarehouseId(warehouseId: string) {
@@ -50,13 +50,14 @@ class ShippingAgentWarehousePackageTypeRepository {
       ShippingAgentWarehousePackageTypeCreationAttributes,
       "warehouseId"
     >[],
+    option?: { transaction: Transaction },
   ) {
     const data = packageTypes.map((packageType) => ({
       ...packageType,
       warehouseId,
     }));
 
-    return await ShippingAgentWarehousePackageType.bulkCreate(data);
+    return ShippingAgentWarehousePackageType.bulkCreate(data, option);
   }
 
   async softDeleteMany(

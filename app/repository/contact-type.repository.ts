@@ -1,4 +1,3 @@
-
 import { PaginationOptions } from "@/interfaces/pagination";
 import {
   ContactTypeCreationAttributes,
@@ -27,6 +26,10 @@ class ContactTypeRepository {
       offset,
       order,
     } as FindAndCountOptions);
+  }
+
+  async findAlls() {
+    return ContactType.findAll({ order: [["name", "ASC"]] });
   }
 
   async findById(id: string): Promise<ContactType | null> {

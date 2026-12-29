@@ -22,6 +22,9 @@ class ContactTypeService {
       count,
     });
   }
+  async getAlls() {
+    return contactTypeRepository.findAlls();
+  }
 
   async getById(id: string) {
     const contactType = await contactTypeRepository.findById(id);
@@ -57,10 +60,7 @@ class ContactTypeService {
     return contactType;
   }
 
-  async seed(
-    data: ContactTypeCreationAttributes[],
-    transaction?: Transaction,
-  ) {
+  async seed(data: ContactTypeCreationAttributes[], transaction?: Transaction) {
     return await ContactType.bulkCreate(data, {
       transaction,
       ignoreDuplicates: true,

@@ -5,8 +5,15 @@ import {
 } from "@/interfaces/shipping-agent-warehouse.interface";
 import PackageType from "@/models/package-type.model";
 import ShipmentType from "@/models/shipment-type.model";
+import ShippingAgentWarehousePackageType from "@/models/shipping-agent-warehouse-package-type.model";
 import ShippingAgentWarehouse from "@/models/shipping-agent-warehouse.models";
-import { FindAndCountOptions, Op, Transaction } from "sequelize";
+import {
+  FindAndCountOptions,
+  Includeable,
+  Op,
+  Order,
+  Transaction,
+} from "sequelize";
 
 class ShippingAgentWarehouseRepository {
   async findAll(
@@ -41,13 +48,31 @@ class ShippingAgentWarehouseRepository {
       where.isExpress = isExpress;
     }
 
-    const order: any = [[query.sortBy || "createdAt", query.order || "ASC"]];
-
+    const order: Order = [
+      [query.sortBy || "createdAt", query.order || "ASC"],
+      [{ model: PackageType, as: "packageTypes" }, "name", "ASC"],
+    ];
+    const include: Includeable | Includeable[] | undefined = [
+      { model: ShipmentType, as: "shipmentType" },
+      {
+        model: PackageType,
+        as: "packageTypes",
+        required: false,
+        through: {
+          attributes: [],
+          where: {
+            isDeleted: false,
+          },
+        },
+      },
+    ];
     return ShippingAgentWarehouse.findAndCountAll({
       where,
       limit,
       offset,
       order,
+      include,
+      distinct: true,
     } as FindAndCountOptions);
   }
 
@@ -76,6 +101,40 @@ class ShippingAgentWarehouseRepository {
   async findByAddress(address: string): Promise<ShippingAgentWarehouse | null> {
     return ShippingAgentWarehouse.findOne({
       where: { address: address },
+    });
+  }
+
+  async findOne(query: {
+    id?: string;
+    address?: string;
+    shippingAgentId?: string;
+    shipmentTypeId?: string;
+    isExpress?: boolean;
+  }): Promise<ShippingAgentWarehouse | null> {
+    const where: any = {};
+
+    if (query.id) {
+      where.id = query.id;
+    }
+
+    if (query.address) {
+      where.address = query.address;
+    }
+
+    if (query.shippingAgentId) {
+      where.shippingAgentId = query.shippingAgentId;
+    }
+
+    if (query.shipmentTypeId) {
+      where.shipmentTypeId = query.shipmentTypeId;
+    }
+
+    if (query.isExpress !== undefined) {
+      where.isExpress = query.isExpress;
+    }
+
+    return ShippingAgentWarehouse.findOne({
+      where,
     });
   }
 

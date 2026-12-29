@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 import packageTypeController from "@/controllers/package-type.controller";
 import { validateRequiredFields } from "@/middlewares/request";
@@ -98,6 +97,52 @@ router.get("/", packageTypeController.getAll);
 
 /**
  * @swagger
+ * /package-types/all:
+ *   get:
+ *     summary: Récupérer tous les types de colis
+ *     description: Récupère la liste complète des types de colis sans pagination.
+ *     tags: [PackageType]
+ *     responses:
+ *       200:
+ *         description: Types de colis récupérés avec succès.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 code:
+ *                   type: integer
+ *                   example: 200
+ *                 message:
+ *                   type: string
+ *                   example: Types de colis récupérés avec succès.
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                         format: uuid
+ *                       name:
+ *                         type: string
+ *                         example: Normal
+ *                       createdAt:
+ *                         type: string
+ *                         format: date-time
+ *                       updatedAt:
+ *                         type: string
+ *                         format: date-time
+ *       500:
+ *         description: Erreur interne du serveur.
+ */
+router.get("/all", packageTypeController.getAlls);
+
+/**
+ * @swagger
  * /package-types/{id}:
  *   get:
  *     summary: Get package type by ID
@@ -117,7 +162,12 @@ router.get("/", packageTypeController.getAll);
  */
 router.get(
   "/:id",
-  [PackageTypeMiddleware.findPackageType("packageType")],
+  [
+    PackageTypeMiddleware.findPackageType({
+      key: "packageType",
+      attribut: "id",
+    }),
+  ],
   packageTypeController.getById,
 );
 
@@ -178,7 +228,10 @@ router.post(
 router.put(
   "/:id",
   [
-    PackageTypeMiddleware.findPackageType("packageType"),
+    PackageTypeMiddleware.findPackageType({
+      key: "packageType",
+      attribut: "id",
+    }),
     PackageTypeMiddleware.checkPackageTypeNameExists("packageType"),
   ],
   packageTypeController.update,
@@ -205,7 +258,12 @@ router.put(
  */
 router.delete(
   "/:id",
-  [PackageTypeMiddleware.findPackageType("packageType")],
+  [
+    PackageTypeMiddleware.findPackageType({
+      key: "packageType",
+      attribut: "id",
+    }),
+  ],
   packageTypeController.delete,
 );
 

@@ -13,6 +13,7 @@ import shippingAgentContactService from "./shipping-agent-contact.service";
 import dbSequelize from "@/db-config";
 import { ShippingAgentCreateDTO } from "@/dto/shipping-agent.dto";
 import { Transaction } from "sequelize";
+import ShippingAgentContact from "@/models/shipping-agent-contact.models";
 
 class ShippingAgentService {
   async getAll(params: PaginationOptions) {
@@ -41,18 +42,24 @@ class ShippingAgentService {
   async create(
     data: ShippingAgentCreateDTO,
     option?: { transaction: Transaction },
-  ) {
+  ): Promise<{
+    shippingAgent: ShippingAgent;
+    contact?: ShippingAgentContact[];
+  }> {
     const shippingAgent = await shippingAgentRepository.create(
       data.shippingAgent,
       option,
     );
-    const contact = await shippingAgentContactService.addContacts(
-      shippingAgent.id,
-      data.contacts,
-      option,
-    );
+    if (data.contacts) {
+      const contact = await shippingAgentContactService.addContacts(
+        shippingAgent.id,
+        data.contacts,
+        option,
+      );
+      return { shippingAgent, contact };
+    }
 
-    return { shippingAgent, contact };
+    return { shippingAgent };
   }
 
   async update(id: string, data: ShippingAgentUpdateAttributes) {

@@ -13,7 +13,7 @@ class ShippingAgentRepository {
       where: {
         shippingAgentId,
       },
-      attributes: ["id", "value"],
+      // attributes: ["id", "value", "createdAt", "updatedAt", "shippingAgentId"],
       include: [
         {
           model: ContactType,

@@ -1,4 +1,5 @@
 export enum ContactTypeEnum {
   PHONE = "PHONE",
-  TEXT = "TEXT",
+  EMAIL = "EMAIL",
+  URL = "URL",
 }

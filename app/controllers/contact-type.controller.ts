@@ -28,6 +28,20 @@ class ContactTypeController {
       next(error);
     }
   }
+  /**
+   * @desc Get all contact types without pagination and search
+   * @route GET /api/contact-types/all
+   */
+  async getAlls(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await contactTypeService.getAlls();
+
+      res.handler.successResponse("Request successfully.", result);
+      return;
+    } catch (error) {
+      next(error);
+    }
+  }
 
   /**
    * @desc Get contact type by ID

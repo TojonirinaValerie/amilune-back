@@ -1,9 +1,11 @@
+import { ShippingAgentWarehouseCreateDTO } from "@/dto/shipping-agent-warehouse.dto";
 import { PaginationOptions } from "@/interfaces/pagination";
 import {
   ShippingAgentWarehouseCreationAttributes,
   ShippingAgentWarehouseUpdateAttributes,
 } from "@/interfaces/shipping-agent-warehouse.interface";
 import ShippingAgentWarehouse from "@/models/shipping-agent-warehouse.models";
+import shippingAgentWarehousePackageTypeRepository from "@/repository/shipping-agent-warehouse-package-type.repository";
 import shippingAgentWarehouseRepository from "@/repository/shipping-agent-warehouse.repository";
 import AppError from "@/utils/app-error";
 import PaginationService from "@/utils/pagination";
@@ -41,10 +43,22 @@ class ShippingAgentWarehouseService {
   }
 
   async create(
-    data: ShippingAgentWarehouseCreationAttributes,
+    data: ShippingAgentWarehouseCreateDTO,
     option?: { transaction: Transaction },
   ) {
-    return shippingAgentWarehouseRepository.create(data);
+    const shippingAgentWarehouse =
+      await shippingAgentWarehouseRepository.create(
+        data.shippingAgentWarehouse,
+        option,
+      );
+    const shippingAgentWarehousePackageTypes =
+      await shippingAgentWarehousePackageTypeRepository.createMany(
+        shippingAgentWarehouse.id,
+        data.packageTypes,
+        option,
+      );
+
+    return { shippingAgentWarehouse, shippingAgentWarehousePackageTypes };
   }
 
   async update(id: string, data: ShippingAgentWarehouseUpdateAttributes) {

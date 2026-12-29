@@ -22,6 +22,9 @@ class PackageTypeService {
       count,
     });
   }
+  async getAlls() {
+    return packageTypeRepository.findAlls();
+  }
 
   async getById(id: string) {
     const packageType = await packageTypeRepository.findById(id);
@@ -57,10 +60,7 @@ class PackageTypeService {
     return packageType;
   }
 
-  async seed(
-    data: PackageTypeCreationAttributes[],
-    transaction?: Transaction,
-  ) {
+  async seed(data: PackageTypeCreationAttributes[], transaction?: Transaction) {
     return await PackageType.bulkCreate(data, {
       transaction,
       ignoreDuplicates: true,

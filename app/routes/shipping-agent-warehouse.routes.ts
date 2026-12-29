@@ -26,9 +26,15 @@ const router = Router();
  *           type: string
  *           format: uuid
  *           example: "550e8400-e29b-41d4-a716-446655440000"
+ *         name:
+ *           type: string
+ *           example: "Entrepôt Foshan"
  *         address:
  *           type: string
  *           example: "Nanhai District, Foshan, Guangdong, China"
+ *         phone:
+ *           type: string
+ *           example: "+86 13800138000"
  *         shippingAgentId:
  *           type: string
  *           format: uuid
@@ -40,6 +46,16 @@ const router = Router();
  *         isExpress:
  *           type: boolean
  *           example: false
+ *         minShippingDays:
+ *           type: integer
+ *           minimum: 1
+ *           example: 14
+ *           description: "Délai minimum estimé d'expédition en jours."
+ *         maxShippingDays:
+ *           type: integer
+ *           minimum: 1
+ *           example: 20
+ *           description: "Délai maximum estimé d'expédition en jours."
  *         price:
  *           type: integer
  *           example: 380
@@ -59,15 +75,25 @@ const router = Router();
  *     CreateShippingAgentWarehouse:
  *       type: object
  *       required:
+ *         - name
  *         - address
+ *         - phone
  *         - shippingAgentId
  *         - shipmentTypeId
+ *         - minShippingDays
+ *         - maxShippingDays
  *         - price
  *         - currencyCode
  *       properties:
+ *         name:
+ *           type: string
+ *           example: "Entrepôt Foshan"
  *         address:
  *           type: string
  *           example: "Nanhai District, Foshan, Guangdong, China"
+ *         phone:
+ *           type: string
+ *           example: "+86 13800138000"
  *         shippingAgentId:
  *           type: string
  *           format: uuid
@@ -80,6 +106,14 @@ const router = Router();
  *           type: boolean
  *           default: false
  *           example: false
+ *         minShippingDays:
+ *           type: integer
+ *           minimum: 1
+ *           example: 14
+ *         maxShippingDays:
+ *           type: integer
+ *           minimum: 1
+ *           example: 20
  *         price:
  *           type: integer
  *           minimum: 0
@@ -91,9 +125,15 @@ const router = Router();
  *     UpdateShippingAgentWarehouse:
  *       type: object
  *       properties:
+ *         name:
+ *           type: string
+ *           example: "Entrepôt Foshan"
  *         address:
  *           type: string
  *           example: "Lishui, Nanhai, Foshan, Guangdong, China"
+ *         phone:
+ *           type: string
+ *           example: "+86 13800138000"
  *         shippingAgentId:
  *           type: string
  *           format: uuid
@@ -103,6 +143,14 @@ const router = Router();
  *         isExpress:
  *           type: boolean
  *           example: true
+ *         minShippingDays:
+ *           type: integer
+ *           minimum: 1
+ *           example: 14
+ *         maxShippingDays:
+ *           type: integer
+ *           minimum: 1
+ *           example: 20
  *         price:
  *           type: integer
  *           minimum: 0
@@ -212,12 +260,39 @@ router.get(
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/CreateShippingAgentWarehouse'
+ *             type: object
+ *             required:
+ *               - shippingAgentId
+ *               - shipmentTypeId
+ *               - shippingAgentWarehouse
+ *               - packageTypes
+ *             properties:
+ *               shippingAgentId:
+ *                 type: string
+ *                 format: uuid
+ *                 example: "ef78073c-5819-4fee-82fd-983d674c32ef"
+ *               shipmentTypeId:
+ *                 type: string
+ *                 format: uuid
+ *                 example: "b4d4fdd0-e9fa-42c4-9f63-9c023ac527f2"
+ *               shippingAgentWarehouse:
+ *                 $ref: '#/components/schemas/CreateShippingAgentWarehouse'
+ *               packageTypes:
+ *                 type: array
+ *                 items:
+ *                   type: object
+ *                   required:
+ *                     - packageTypeId
+ *                   properties:
+ *                     packageTypeId:
+ *                       type: string
+ *                       format: uuid
+ *                       example: "7b1e4c71-c551-47e5-95d6-02aea8c7eba7"
  *     responses:
  *       200:
  *         description: Shipping agent warehouse created successfully
  *       404:
- *         description: Shipping agent or shipment type not found
+ *         description: Shipping agent, shipment type or package type not found
  *       409:
  *         description: Warehouse address already exists
  */
@@ -225,13 +300,11 @@ router.post(
   "/",
   [
     validateRequiredFields([
-      "address",
-      "shippingAgentId",
+      "packageTypes",
+      "shippingAgentWarehouse",
       "shipmentTypeId",
-      "price",
-      "currencyCode",
+      "shippingAgentId",
     ]),
-    ShippingAgentWarehouseMiddleware.checkAddressExists(),
     ShippingAgentMiddlewares.findShippingAgent({
       key: "shippingAgent",
       attribut: "shippingAgentId",
@@ -242,6 +315,7 @@ router.post(
       attribut: "shipmentTypeId",
       dataType: "body",
     }),
+    ShippingAgentWarehouseMiddleware.checkAddressExists(),
     ShippingAgentWarehouseMiddleware.validatePrice,
   ],
   shippingAgentWarehouseController.create,

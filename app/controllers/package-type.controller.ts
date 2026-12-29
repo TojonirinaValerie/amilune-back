@@ -28,6 +28,20 @@ class PackageTypeController {
       next(error);
     }
   }
+  /**
+   * @desc Get all package types without pagination and search
+   * @route GET /api/package-types
+   */
+  async getAlls(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await packageTypeService.getAlls();
+
+      res.handler.successResponse("Request successfully.", result);
+      return;
+    } catch (error) {
+      next(error);
+    }
+  }
 
   /**
    * @desc Get package type by ID

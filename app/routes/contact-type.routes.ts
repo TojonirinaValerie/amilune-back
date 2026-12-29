@@ -28,7 +28,7 @@ const router = Router();
  *           example: "Facebook"
  *         type:
  *           type: string
- *           example: "TEXT"
+ *           example: "EMAIL"
  *         isDeleted:
  *           type: boolean
  *           example: false
@@ -104,6 +104,55 @@ const router = Router();
  *         description: Contact types retrieved successfully
  */
 router.get("/", contactTypeController.getAll);
+
+/**
+ * @swagger
+ * /contact-types/all:
+ *   get:
+ *     summary: Récupérer tous les types de contact
+ *     description: Récupère la liste complète des types de contact sans pagination.
+ *     tags: [ContactType]
+ *     responses:
+ *       200:
+ *         description: Types de contact récupérés avec succès.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 code:
+ *                   type: integer
+ *                   example: 200
+ *                 message:
+ *                   type: string
+ *                   example: Types de contact récupérés avec succès.
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                         format: uuid
+ *                       type:
+ *                         type: string
+ *                         enum:
+ *                           - PHONE
+ *                           - EMAIL
+ *                           - URL
+ *                       createdAt:
+ *                         type: string
+ *                         format: date-time
+ *                       updatedAt:
+ *                         type: string
+ *                         format: date-time
+ *       500:
+ *         description: Erreur interne du serveur.
+ */
+router.get("/all", contactTypeController.getAlls);
 
 /**
  * @swagger

@@ -33,7 +33,7 @@ ShippingAgent.init(
       allowNull: false,
     },
     logo: {
-      type: DataTypes.STRING,
+      type: DataTypes.TEXT,
       allowNull: true,
     },
     isDeleted: {

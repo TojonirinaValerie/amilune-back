@@ -43,6 +43,8 @@ class ShippingAgentWarehouseMiddleware {
     return async (req, res, next) => {
       try {
         const address = req.body.address as string;
+        const shippingAgent = req.body.shippingAgent as ShippingAgent;
+        const shipmentType = req.body.shipmentType as ShipmentType;
 
         // No address to check during partial update
         if (!address) {
@@ -50,7 +52,11 @@ class ShippingAgentWarehouseMiddleware {
         }
 
         const existingWarehouse =
-          await shippingAgentWarehouseRepository.findByAddress(address);
+          await shippingAgentWarehouseRepository.findOne({
+            address,
+            shippingAgentId: shippingAgent.id,
+            shipmentTypeId: shipmentType.id,
+          });
 
         if (existingWarehouse) {
           // Create

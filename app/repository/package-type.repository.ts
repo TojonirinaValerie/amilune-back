@@ -28,6 +28,10 @@ class PackageTypeRepository {
     } as FindAndCountOptions);
   }
 
+  async findAlls() {
+    return PackageType.findAll();
+  }
+
   async findById(id: string): Promise<PackageType | null> {
     return PackageType.findByPk(id);
   }

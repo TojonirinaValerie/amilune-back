@@ -37,6 +37,8 @@ ShippingAgentWarehousePackageType.init(
         model: ShippingAgentWarehouse,
         key: "id",
       },
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
     },
     packageTypeId: {
       type: DataTypes.UUID,

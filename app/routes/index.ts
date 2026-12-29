@@ -7,6 +7,7 @@ import { packageTypeRoutes } from "./package-type.routes";
 import { shipmentTypeRoutes } from "./shipment-type.routes";
 import { shippingAgentWarehouseRoutes } from "./shipping-agent-warehouse.routes";
 import { shippingAgentWarehousePackageTypeRoutes } from "./shipping-agent-warehouse-package-type.routes";
+import { currencyRoutes } from "./currency.routes";
 
 const router = Router();
 const publicRoute = Router();
@@ -14,6 +15,7 @@ const protectedRoute = Router();
 
 // ------------------- Public Route -------------------
 publicRoute.use("/seed", seedRoute);
+publicRoute.use("/currencies", currencyRoutes);
 publicRoute.use("/contact-types", contactTypeRoutes);
 publicRoute.use("/package-types", packageTypeRoutes);
 publicRoute.use("/shipment-types", shipmentTypeRoutes);

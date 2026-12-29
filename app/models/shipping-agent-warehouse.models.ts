@@ -16,6 +16,9 @@ class ShippingAgentWarehouse
 {
   public id!: string;
   public address!: string;
+  public name!: string;
+  public phone!: string;
+
   public shippingAgentId!: string;
   public shipmentTypeId!: string;
 
@@ -23,6 +26,9 @@ class ShippingAgentWarehouse
 
   public price!: number;
   public currencyCode!: string;
+
+  public minShippingDays!: number;
+  public maxShippingDays!: number;
 
   // public contact!: Conta;
   public isDeleted!: boolean;
@@ -38,6 +44,15 @@ ShippingAgentWarehouse.init(
       primaryKey: true,
     },
     address: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+
+    phone: {
       type: DataTypes.STRING,
       allowNull: false,
     },
@@ -62,6 +77,16 @@ ShippingAgentWarehouse.init(
     },
     currencyCode: {
       type: DataTypes.STRING,
+      allowNull: false,
+    },
+
+    minShippingDays: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+
+    maxShippingDays: {
+      type: DataTypes.INTEGER,
       allowNull: false,
     },
 

@@ -180,7 +180,7 @@ router.get(
 router.post(
   "/",
   [
-    validateRequiredFields(["shippingAgent", "contacts"]),
+    validateRequiredFields(["shippingAgent"]),
     ShippingAgentMiddleware.checkShippingAgentNameExists(),
   ],
   shippingAgentController.create,
