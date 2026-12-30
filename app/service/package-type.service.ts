@@ -50,8 +50,17 @@ class PackageTypeService {
     return packageType;
   }
 
-  async delete(id: string) {
+  async softDelete(id: string) {
     const packageType = await packageTypeRepository.softDelete(id);
+
+    if (!packageType) {
+      throw new AppError("Package type not found", 404);
+    }
+
+    return packageType;
+  }
+  async delete(id: string) {
+    const packageType = await packageTypeRepository.delete(id);
 
     if (!packageType) {
       throw new AppError("Package type not found", 404);

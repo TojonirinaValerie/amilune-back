@@ -17,7 +17,7 @@ export default class ContactTypeMiddleware {
   }: MiddlewareFindProps): RequestHandler => {
     return async (req: Request, res: Response, next: NextFunction) => {
       try {
-        const id = req.params.id as string;
+        const id = req[dataType][attribut] as string;
 
         const contactType = await contactTypeService.getById(id);
 

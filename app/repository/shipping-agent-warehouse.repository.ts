@@ -9,6 +9,7 @@ import ShippingAgentWarehousePackageType from "@/models/shipping-agent-warehouse
 import ShippingAgentWarehouse from "@/models/shipping-agent-warehouse.models";
 import {
   FindAndCountOptions,
+  FindOptions,
   Includeable,
   Op,
   Order,
@@ -74,6 +75,63 @@ class ShippingAgentWarehouseRepository {
       include,
       distinct: true,
     } as FindAndCountOptions);
+  }
+
+  async findAlls(
+    query: PaginationOptions & {
+      shippingAgentId?: string;
+      shipmentTypeId?: string;
+      isExpress?: boolean;
+    },
+  ) {
+    const { search, shippingAgentId, shipmentTypeId, isExpress } =
+      query;
+
+    const where: any = {};
+
+    if (search) {
+      where.address = {
+        [Op.iLike]: `%${search}%`,
+      };
+    }
+
+    if (shippingAgentId) {
+      where.shippingAgentId = shippingAgentId;
+    }
+
+    if (shipmentTypeId) {
+      where.shipmentTypeId = shipmentTypeId;
+    }
+
+    if (isExpress !== undefined) {
+      where.isExpress = isExpress;
+    }
+
+    const order: Order = [
+      ["name", query.order || "ASC"],
+      ["address", query.order || "ASC"],
+      [{ model: PackageType, as: "packageTypes" }, "name", "ASC"],
+    ];
+    const include: Includeable | Includeable[] | undefined = [
+      { model: ShipmentType, as: "shipmentType" },
+      {
+        model: PackageType,
+        as: "packageTypes",
+        required: false,
+        through: {
+          attributes: [],
+          where: {
+            isDeleted: false,
+          },
+        },
+      },
+    ];
+    return ShippingAgentWarehouse.findAll({
+      where,
+      order,
+      include,
+      distinct: true,
+    } as FindOptions);
   }
 
   async findById(id: string): Promise<ShippingAgentWarehouse | null> {

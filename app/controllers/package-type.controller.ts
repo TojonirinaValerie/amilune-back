@@ -105,7 +105,7 @@ class PackageTypeController {
     try {
       const id = req.params.id as string;
 
-      await packageTypeService.delete(id);
+      await packageTypeService.softDelete(id);
 
       res.handler.successResponse("Package type deleted successfully.");
       return;

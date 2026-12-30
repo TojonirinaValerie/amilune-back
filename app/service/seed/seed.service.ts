@@ -3,10 +3,14 @@ import contactTypeService from "../contact-type.service";
 import {
   contactTypeSeedData,
   packageTypeSeedData,
+  productAttributeSeed,
+  productCategorySeedData,
   shipmentTypeSeedData,
 } from "@/utils/seed-data";
 import packageTypeService from "../package-type.service";
 import shipmentTypeService from "../shipment-type.service";
+import productCategoryService from "../product-category.service";
+import productAttributeService from "../product-attribute.service";
 
 class SeedService {
   async run() {
@@ -26,6 +30,8 @@ class SeedService {
       await contactTypeService.seed(contactTypeSeedData, t);
       await packageTypeService.seed(packageTypeSeedData, t);
       await shipmentTypeService.seed(shipmentTypeSeedData, t);
+      await productCategoryService.seed(productCategorySeedData, t);
+      await productAttributeService.seed(productAttributeSeed, t);
       await t.commit();
     } catch (e) {
       await t.rollback();

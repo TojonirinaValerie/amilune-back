@@ -8,6 +8,11 @@ import { shipmentTypeRoutes } from "./shipment-type.routes";
 import { shippingAgentWarehouseRoutes } from "./shipping-agent-warehouse.routes";
 import { shippingAgentWarehousePackageTypeRoutes } from "./shipping-agent-warehouse-package-type.routes";
 import { currencyRoutes } from "./currency.routes";
+import { productCategoryRoutes } from "./product-category.routes";
+import { productRoutes } from "./product.routes";
+import { productVariantRoutes } from "./product-variant.routes";
+import { productVariantAttributeRoutes } from "./product-variant-attribute.routes";
+import { productAttributeRoutes } from "./product-attribute.routes";
 
 const router = Router();
 const publicRoute = Router();
@@ -26,6 +31,12 @@ publicRoute.use(
 );
 publicRoute.use("/shipping-agents", shippingAgentRoutes);
 publicRoute.use("/shipping-agents", shippingAgentContactRoutes);
+publicRoute.use("/product-categories", productCategoryRoutes);
+publicRoute.use("/product-attribute", productAttributeRoutes);
+publicRoute.use("/products", productRoutes);
+publicRoute.use("/products-variants", productVariantRoutes);
+publicRoute.use("/products-variants-attributes", productVariantAttributeRoutes);
+
 // ----------------------------------------------------
 
 // ----------------- Protected Route -----------------

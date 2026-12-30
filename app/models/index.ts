@@ -7,6 +7,11 @@ import ShippingAgentWarehouse from "./shipping-agent-warehouse.models";
 import ShipmentType from "./shipment-type.model";
 import PackageType from "./package-type.model";
 import ShippingAgentWarehousePackageType from "./shipping-agent-warehouse-package-type.model";
+import Product from "./product.models";
+import ProductCategory from "./product-category.model";
+import ProductVariant from "./product-variant.model";
+import ProductVariantAttribute from "./product-variant-attribute.model";
+import ProductAttribute from "./product-attribute.models";
 
 export const syncDatabase = async () => {
   try {
@@ -84,7 +89,6 @@ const initForeignKey = () => {
     as: "shipmentType",
   });
 
-  
   ShippingAgentWarehouse.belongsToMany(PackageType, {
     through: ShippingAgentWarehousePackageType,
     foreignKey: "warehouseId",
@@ -116,5 +120,45 @@ const initForeignKey = () => {
   ShippingAgentWarehousePackageType.belongsTo(PackageType, {
     foreignKey: "packageTypeId",
     as: "packageTypes",
+  });
+
+  Product.belongsTo(ProductCategory, {
+    foreignKey: "categoryId",
+    as: "category",
+  });
+
+  ProductCategory.hasMany(Product, {
+    foreignKey: "categoryId",
+    as: "products",
+  });
+
+  Product.hasMany(ProductVariant, {
+    foreignKey: "productId",
+    as: "variants",
+  });
+
+  ProductVariant.belongsTo(Product, {
+    foreignKey: "productId",
+    as: "product",
+  });
+
+  ProductVariant.hasMany(ProductVariantAttribute, {
+    foreignKey: "productVariantId",
+    as: "attributes",
+  });
+
+  ProductVariantAttribute.belongsTo(ProductVariant, {
+    foreignKey: "productVariantId",
+    as: "variant",
+  });
+
+  ProductAttribute.hasMany(ProductVariantAttribute, {
+    foreignKey: "productAttributeId",
+    as: "variantAttributes",
+  });
+
+  ProductVariantAttribute.belongsTo(ProductAttribute, {
+    foreignKey: "productAttributeId",
+    as: "attribute",
   });
 };

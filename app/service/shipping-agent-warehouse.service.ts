@@ -32,6 +32,16 @@ class ShippingAgentWarehouseService {
     });
   }
 
+  async getAlls(
+    params: PaginationOptions & {
+      shippingAgentId?: string;
+      shipmentTypeId?: string;
+      isExpress?: boolean;
+    },
+  ) {
+    return shippingAgentWarehouseRepository.findAlls(params);
+  }
+
   async getById(id: string) {
     const warehouse = await shippingAgentWarehouseRepository.findById(id);
 
